@@ -8,7 +8,7 @@ O Thinks é meu caderno aberto. Nasceu de uma conversa com uma amiga sobre quem 
 | --- | --- |
 | Editar a apresentação | `index.md` |
 | Publicar um texto ou uma tradução | `_posts/<titulo-curto>/` |
-| Guardar imagens de posts | `assets/posts/` (crie a pasta quando precisar) |
+| Guardar imagens, áudios e arquivos dos posts | `assets/posts/<titulo-curto>/` |
 | Dar nome a um idioma | `_data/languages.yml` |
 | Editar os rótulos e as mensagens da interface | `_data/ui.yml` |
 | Configurar o formulário de contato | `_data/contact.yml` |
@@ -35,7 +35,7 @@ title: O que eu ando pensando
 Começo do texto. Aqui vale **Markdown** normalmente.
 ```
 
-Faça commit e push na `main`. O Jekyll cria a página e atualiza a lista de posts e o menu lateral. Você também pode publicar pelo navegador em [`_posts/` no GitHub](https://github.com/rafaelsilvamartins30/Thinks/tree/main/_posts), usando **Add file → Create new file**. Digite `meu-texto/2026-12-14-meu-texto.md` no campo do nome para criar a pasta junto com o arquivo e faça commit na `main`.
+Com a pasta e o Markdown prontos, faça commit e push na `main`. O Jekyll cria as páginas, agrupa as traduções e atualiza a lista e o menu lateral. Se o texto tiver mídia local, inclua os arquivos dela no commit. Você também pode publicar pelo navegador em [`_posts/` no GitHub](https://github.com/rafaelsilvamartins30/Thinks/tree/main/_posts), usando **Add file → Create new file**. Digite `meu-texto/2026-12-14-meu-texto.md` no campo do nome para criar a pasta junto com o arquivo e faça commit na `main`.
 
 ### Idiomas e traduções
 
@@ -44,7 +44,7 @@ Português brasileiro (`pt-BR`) é o padrão. Para escrever em outro idioma, adi
 | Arquivo | Campos além de `title` |
 | --- | --- |
 | `2026-12-14-meu-texto.md` | `translation: meu-texto` |
-| `2026-12-20-my-post-en.md` | `lang: en` e `translation: meu-texto` |
+| `2026-12-14-meu-texto-en.md` | `lang: en` e `translation: meu-texto` |
 
 Use uma chave curta e diferente para cada publicação. Na lista, cada publicação tem um único link. Use o seletor no topo para mudar o idioma do post. A data da primeira versão define a posição do texto, do mais recente ao mais antigo. Para um texto sem tradução, é só omitir `translation`.
 
@@ -52,18 +52,33 @@ O seletor no cabeçalho muda os rótulos e indica qual versão abrir na lista de
 
 As versões são escritas e publicadas manualmente. Adicione os arquivos traduzidos ao mesmo commit, ou envie cada um quando estiver pronto. A interface tem os dez idiomas do portfólio em `_data/ui.yml`. Um post também pode usar outro idioma. Se faltar o nome, aparece o código.
 
-### Imagens e vídeos
+### Imagem, vídeo, áudio e arquivos
 
-Para uma imagem, salve o arquivo em `assets/posts/` e coloque uma descrição entre os colchetes:
+**Imagem.** Salve a foto em `assets/posts/meu-texto/` e descreva a imagem entre os colchetes:
 
 ```liquid
-![Descrição da imagem]({{ '/assets/posts/minha-foto.jpg' | relative_url }})
+![Descrição da imagem]({{ '/assets/posts/meu-texto/minha-foto.jpg' | relative_url }})
 ```
 
-Para um vídeo seu, envie ao YouTube como público ou não listado, com a incorporação habilitada. Na URL `https://www.youtube.com/watch?v=ABC123`, o ID é `ABC123`. Cole esta linha entre dois parágrafos, com uma linha em branco de cada lado:
+**Vídeo.** Envie ao YouTube como público ou não listado, com a incorporação habilitada. Na URL `https://www.youtube.com/watch?v=ABC123`, o ID é `ABC123`. Cole esta linha entre dois parágrafos, com uma linha em branco de cada lado:
 
 ```liquid
 {% include video.html id="ABC123" title="Eu tocando minha primeira música" %}
+```
+
+**Áudio.** Salve o MP3 na mesma pasta de mídia e cole este trecho no Markdown para mostrar um player:
+
+```html
+<audio controls preload="none">
+  <source src="{{ '/assets/posts/meu-texto/minha-gravacao.mp3' | relative_url }}" type="audio/mpeg">
+  <a href="{{ '/assets/posts/meu-texto/minha-gravacao.mp3' | relative_url }}">Baixar o áudio</a>
+</audio>
+```
+
+**PDF ou outro arquivo.** Salve na pasta de mídia e coloque um link:
+
+```liquid
+[Ler o PDF]({{ '/assets/posts/meu-texto/anotacoes.pdf' | relative_url }})
 ```
 
 ## Ativar o contato

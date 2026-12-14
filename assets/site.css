@@ -102,7 +102,6 @@ h1 { margin: 0; font: 700 clamp(2.75rem, 6vw, 6.5rem)/.96 var(--display); letter
 .post-list .post-title { font: 600 1.3rem var(--display); }
 .post-video { margin-block: 1.5rem; }
 .post-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-.post-contact { margin-top: 2rem; }
 .contact { max-width: 66ch; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 .contact form, .contact label { display: grid; gap: .6rem; }
 .contact form { gap: 1rem; }
