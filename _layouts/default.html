@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if page.translation %}
+    {% assign versions = site.posts | where: "translation", page.translation %}
+    {% for version in versions %}
+      <link rel="alternate" hreflang="{{ version.lang | escape }}" href="{{ version.url | absolute_url }}">
+    {% endfor %}
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <script src="{{ '/assets/theme.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="{{ '/' | relative_url }}">Thinks<span>.</span></a>
+    <button id="tema" type="button" aria-pressed="false" hidden>Tema escuro</button>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav aria-label="Navegação do blog">
+        <a class="nav-link" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Início</a>
+        <a class="nav-link" href="{{ '/posts/' | relative_url }}"{% if page.url == '/posts/' %} aria-current="page"{% endif %}>Posts</a>
+        <ul class="sidebar-posts">
+          {% for post in site.posts limit: 5 %}
+            <li><a class="nav-link" href="{{ post.url | relative_url }}"{% if page.url == post.url %} aria-current="page"{% endif %}><span lang="{{ post.lang | escape }}">{{ post.title | escape }}</span></a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <a class="portfolio" href="https://rafaelsilvamartins30.github.io/">Meu portfólio <span aria-hidden="true">↗</span></a>
+    </aside>
+    <main id="conteudo" tabindex="-1">{{ content }}</main>
+  </div>
+  <footer class="footer">
+    <span>Rafael Silva Martins</span>
+    <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Textos sob CC BY 4.0</a>
+  </footer>
+</body>
+</html>

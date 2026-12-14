@@ -1,0 +1,17 @@
+title: Thinks
+description: Um caderno aberto de Rafael Silva Martins
+url: https://rafaelsilvamartins30.github.io
+baseurl: /Thinks
+lang: pt-BR
+timezone: America/Sao_Paulo
+permalink: /posts/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: pt-BR
+exclude:
+  - README.md
+  - LICENSE

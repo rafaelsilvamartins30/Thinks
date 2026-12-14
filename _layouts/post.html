@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="entry" lang="{{ page.lang | escape }}">
+  <header class="entry-header">
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% if page.translation %}
+    {% assign versions = site.posts | where: "translation", page.translation %}
+    {% if versions.size > 1 %}
+      <nav class="translations" lang="pt-BR" aria-label="Idiomas do post">
+        {% for version in versions %}
+          {% unless version.url == page.url %}
+            <a lang="{{ version.lang | escape }}" hreflang="{{ version.lang | escape }}" href="{{ version.url | relative_url }}">{{ version.language_name | default: version.lang | escape }}</a>
+          {% endunless %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+</article>

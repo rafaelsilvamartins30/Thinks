@@ -1,0 +1,19 @@
+---
+layout: default
+title: Posts
+permalink: /posts/
+---
+<section aria-labelledby="posts">
+  <h1 class="archive-title" id="posts">Posts<span class="accent">.</span></h1>
+  <ul class="post-list">
+    {% for post in site.posts %}
+      <li>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+        <a href="{{ post.url | relative_url }}" lang="{{ post.lang | escape }}">{{ post.title | escape }}</a>
+        <span class="post-language" lang="{{ post.lang | escape }}">{{ post.language_name | default: post.lang | escape }}</span>
+      </li>
+    {% else %}
+      <li>Ainda estou escrevendo o primeiro post.</li>
+    {% endfor %}
+  </ul>
+</section>
