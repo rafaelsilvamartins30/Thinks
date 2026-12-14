@@ -1,0 +1,2 @@
+{%- assign base_code = include.code | split: '-' | first -%}
+{{- site.data.languages[include.code] | default: site.data.languages[base_code] | default: include.code | escape -}}

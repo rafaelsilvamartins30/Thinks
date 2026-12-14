@@ -3,17 +3,33 @@ layout: default
 title: Posts
 permalink: /posts/
 ---
+{% include locale.html %}
+{% include post-groups.html %}
 <section aria-labelledby="posts">
-  <h1 class="archive-title" id="posts">Posts<span class="accent">.</span></h1>
+  <h1 class="archive-title" id="posts">{{ ui.posts | escape }}<span class="accent">.</span></h1>
   <ul class="post-list">
-    {% for post in site.posts %}
+    {% for group in post_groups %}
+      {% assign first_post = group.items.first %}
+      {% assign post = first_post %}
+      {% for version in group.items %}
+        {% assign code = version.lang | default: site.lang %}
+        {% if code == page_lang %}
+          {% assign post = version %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
       <li>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d.%m.%Y' }}</time>
-        <a href="{{ post.url | relative_url }}" lang="{{ post.lang | escape }}">{{ post.title | escape }}</a>
-        <span class="post-language" lang="{{ post.lang | escape }}">{{ post.language_name | default: post.lang | escape }}</span>
+        <time datetime="{{ first_post.date | date: '%Y-%m-%d' }}">{{ first_post.date | date: '%d.%m.%Y' }}</time>
+        <a class="post-title" href="{{ post.url | relative_url }}" lang="{{ post.lang | default: site.lang | escape }}">{{ post.title | escape }}</a>
+        <span class="post-languages">
+          {% for version in group.items %}
+            {% assign code = version.lang | default: site.lang %}
+            <a lang="{{ code | escape }}" hreflang="{{ code | escape }}" href="{{ version.url | relative_url }}">{% include language-name.html code=code %}</a>
+          {% endfor %}
+        </span>
       </li>
     {% else %}
-      <li>Ainda estou escrevendo o primeiro post.</li>
+      <li>{{ ui.empty | escape }}</li>
     {% endfor %}
   </ul>
 </section>

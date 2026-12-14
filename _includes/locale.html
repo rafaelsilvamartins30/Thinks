@@ -1,0 +1,10 @@
+{% assign page_lang = page.lang | default: site.lang %}
+{% assign base_lang = page_lang | split: '-' | first %}
+{% assign ui_lang = page_lang %}
+{% unless site.data.ui[ui_lang] %}
+  {% assign ui_lang = base_lang %}
+{% endunless %}
+{% unless site.data.ui[ui_lang] %}
+  {% assign ui_lang = site.lang %}
+{% endunless %}
+{% assign ui = site.data.ui[ui_lang] %}

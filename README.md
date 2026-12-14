@@ -2,7 +2,18 @@
 
 O Thinks é meu caderno aberto. Nasceu de uma conversa com uma amiga sobre quem pode se chamar de pensador. Aqui eu escrevo sobre o que estou aprendendo, as coisas que quero fazer e as perguntas que ainda estão na minha cabeça.
 
-## Como publicar
+## Onde mexer
+
+| O que você quer fazer | Onde fica |
+| --- | --- |
+| Editar a apresentação | `index.md` |
+| Publicar um texto ou uma tradução | `_posts/` |
+| Guardar imagens de posts | `assets/posts/` (crie a pasta quando precisar) |
+| Dar nome a um idioma | `_data/languages.yml` |
+| Editar os rótulos e as mensagens da interface | `_data/ui.yml` |
+| Configurar o formulário de contato | `_data/contact.yml` |
+
+## Publicar um texto
 
 Crie um arquivo em `_posts/` com o nome `AAAA-MM-DD-titulo-do-post.md`. Use a data da publicação e um título curto no nome do arquivo, sem espaços nem acentos. Dentro dele, escreva assim:
 
@@ -14,11 +25,38 @@ title: O que eu ando pensando
 Começo do texto. Aqui vale **Markdown** normalmente.
 ```
 
-Faça commit e push na `main`. O Jekyll cria a página e atualiza o arquivo de posts e o menu lateral. Dá para fazer tudo pelo navegador em [`_posts/` no GitHub](https://github.com/rafaelsilvamartins30/Thinks/tree/main/_posts), usando **Add file → Create new file** e fazendo commit na `main`. Para editar a página inicial, o arquivo é `index.md`.
+Faça commit e push na `main`. O Jekyll cria a página e atualiza a lista de posts e o menu lateral. Você também pode publicar pelo navegador em [`_posts/` no GitHub](https://github.com/rafaelsilvamartins30/Thinks/tree/main/_posts), usando **Add file → Create new file** e fazendo commit na `main`.
 
-## Idiomas
+### Idiomas e traduções
 
-O idioma padrão de um post é português brasileiro. Para publicar em outro idioma, coloque `lang: en` e `language_name: English` entre os delimitadores `---`. Para ligar uma tradução ao original, use o mesmo campo `translation: assunto-do-post` nos dois arquivos. Use nomes de arquivo diferentes, como `2026-12-14-assunto.md` e `2026-12-14-topic-en.md`. Também dá para publicar um texto em qualquer um dos idiomas sem criar outra versão.
+Português brasileiro (`pt-BR`) é o padrão. Para escrever em outro idioma, adicione só `lang: en`, `lang: es` ou o código correspondente. Para juntar dois arquivos na mesma publicação, ponha a mesma chave `translation` nos dois. Exemplo:
+
+| Arquivo | Campos além de `title` |
+| --- | --- |
+| `2026-12-14-meu-texto.md` | `translation: meu-texto` |
+| `2026-12-20-my-post-en.md` | `lang: en` e `translation: meu-texto` |
+
+Use uma chave curta e diferente para cada publicação. Na lista, as traduções aparecem na mesma linha, com um link por idioma. A data da primeira versão define a posição do texto, do mais recente ao mais antigo. Para um texto sem tradução, é só omitir `translation`.
+
+Os rótulos dos posts seguem o idioma do arquivo quando ele está em `_data/ui.yml`. A interface tem os dez idiomas do portfólio. Um post pode usar outro idioma mesmo assim. Se faltar o nome, aparece o código. Se faltarem rótulos, a interface usa português.
+
+### Imagens e vídeos
+
+Para uma imagem, salve o arquivo em `assets/posts/` e coloque uma descrição entre os colchetes:
+
+```liquid
+![Descrição da imagem]({{ '/assets/posts/minha-foto.jpg' | relative_url }})
+```
+
+Para um vídeo seu, envie ao YouTube como público ou não listado, com a incorporação habilitada. Na URL `https://www.youtube.com/watch?v=ABC123`, o ID é `ABC123`. Cole esta linha entre dois parágrafos, com uma linha em branco de cada lado:
+
+```liquid
+{% include video.html id="ABC123" title="Eu tocando minha primeira música" %}
+```
+
+## Ativar o contato
+
+Crie um formulário no [Web3Forms](https://web3forms.com/) para o e-mail que vai receber as mensagens. Copie a chave pública de envio para `web3forms_key` em `_data/contact.yml` e publique na `main`. Enquanto o campo estiver vazio, a seção de contato direciona ao formulário do portfólio. Ao abrir o formulário por um post, o título vem preenchido e o link acompanha a mensagem.
 
 ## Ver no computador
 

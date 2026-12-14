@@ -1,22 +1,24 @@
 ---
 layout: default
 ---
-<article class="entry" lang="{{ page.lang | escape }}">
+{% include locale.html %}
+<article class="entry">
   <header class="entry-header">
     <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d.%m.%Y' }}</time>
     <h1>{{ page.title | escape }}</h1>
   </header>
-  {% if page.translation %}
+  {% if page.translation and page.translation != empty %}
     {% assign versions = site.posts | where: "translation", page.translation %}
     {% if versions.size > 1 %}
-      <nav class="translations" lang="pt-BR" aria-label="Idiomas do post">
+      <nav class="translations" lang="{{ ui_lang | escape }}" aria-label="{{ ui.translations | escape }}">
         {% for version in versions %}
-          {% unless version.url == page.url %}
-            <a lang="{{ version.lang | escape }}" hreflang="{{ version.lang | escape }}" href="{{ version.url | relative_url }}">{{ version.language_name | default: version.lang | escape }}</a>
-          {% endunless %}
+          {% assign code = version.lang | default: site.lang %}
+          <a lang="{{ code | escape }}" hreflang="{{ code | escape }}" href="{{ version.url | relative_url }}"{% if version.url == page.url %} aria-current="page"{% endif %}>{% include language-name.html code=code %}</a>
         {% endfor %}
       </nav>
     {% endif %}
   {% endif %}
   <div class="prose">{{ content }}</div>
+  <p class="post-contact" lang="{{ ui_lang | escape }}"><a href="#contato">{{ ui.from_post | escape }}</a></p>
+  {% include contact.html post=true %}
 </article>

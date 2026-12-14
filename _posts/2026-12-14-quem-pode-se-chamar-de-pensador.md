@@ -1,6 +1,5 @@
 ---
 title: Quem pode se chamar de pensador?
-language_name: Português
 ---
 Eu e uma amiga estávamos conversando sobre quem pode se considerar pensador. A pergunta que ficou comigo foi a seguinte: em que momento alguém passa a se chamar assim? Tem que ter escrito alguma coisa? Alguém precisa chamar a pessoa de pensadora primeiro?
 

@@ -28,3 +28,30 @@ document.addEventListener('DOMContentLoaded', () => {
   sync();
   button.hidden = false;
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('#menu');
+  const sidebar = document.querySelector('#sidebar');
+  const mobile = matchMedia('(max-width: 42rem)');
+  const setExpanded = (expanded) => {
+    button.setAttribute('aria-expanded', String(expanded));
+    sidebar.hidden = mobile.matches && !expanded;
+  };
+
+  button.hidden = false;
+  setExpanded(false);
+  mobile.addEventListener('change', () => setExpanded(false));
+
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    setExpanded(!open);
+  });
+
+  document.querySelector('#conteudo').addEventListener('focusin', () => setExpanded(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setExpanded(false);
+      button.focus();
+    }
+  });
+});

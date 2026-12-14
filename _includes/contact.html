@@ -1,0 +1,27 @@
+{% include locale.html %}
+<section class="contact" id="contato" lang="{{ ui_lang | escape }}" aria-labelledby="contato-titulo">
+  <h2 id="contato-titulo">{{ ui.contact | escape }}</h2>
+  <p>{{ ui.contact_intro | escape }}</p>
+  {% if site.data.contact.web3forms_key != empty %}
+    <form action="https://api.web3forms.com/submit" method="post">
+      <input type="hidden" name="access_key" value="{{ site.data.contact.web3forms_key | escape }}">
+      <input type="hidden" name="subject" value="Thinks">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1">
+      {% if include.post %}
+        <input type="hidden" name="post_url" value="{{ page.url | absolute_url | escape }}">
+      {% endif %}
+      <label>{{ ui.about_post | escape }}
+        <input name="post" type="text" value="{% if include.post %}{{ page.title | escape }}{% endif %}">
+      </label>
+      <label>{{ ui.email | escape }}
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>{{ ui.message | escape }}
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <button class="post-button" type="submit">{{ ui.send | escape }}</button>
+    </form>
+  {% else %}
+    <a href="https://rafaelsilvamartins30.github.io/#contact-section">{{ ui.unavailable | escape }}</a>
+  {% endif %}
+</section>

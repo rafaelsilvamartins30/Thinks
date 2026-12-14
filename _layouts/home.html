@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="hero" aria-labelledby="boas-vindas">
+  <div>
+    <p class="kicker">{{ site.description | escape }}</p>
+    <h1 id="boas-vindas">Olá, seja<br>bem-vindo<span class="accent">.</span></h1>
+  </div>
+  <blockquote class="note">Quem decide quem pode se chamar de pensador?</blockquote>
+</section>
+
+<section class="intro" aria-label="Sobre o Thinks">
+  {{ content }}
+  <p><a class="post-button" href="{{ '/posts/' | relative_url }}">Ver os posts →</a></p>
+</section>
+
+{% include contact.html %}

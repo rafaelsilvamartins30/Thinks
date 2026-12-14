@@ -11,7 +11,6 @@ defaults:
       type: posts
     values:
       layout: post
-      lang: pt-BR
 exclude:
   - README.md
   - LICENSE
