@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const copy = JSON.parse(document.querySelector('#interface-copy').textContent);
   const storageKey = 'thinks-language';
   const defaultLanguage = document.documentElement.dataset.defaultLanguage;
+  const alternates = new Map(
+    [...document.head.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => [link.hreflang, link])
+  );
 
   function availableLanguage(language, hasVersion) {
     return [language, ...(language === defaultLanguage ? [] : ['en']), defaultLanguage].find(hasVersion);
@@ -78,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     applyLanguage(language);
 
-    const alternates = new Map([...document.querySelectorAll('.translations a')].map((link) => [link.hreflang, link]));
     const alternate = alternates.get(availableLanguage(language, (candidate) => alternates.has(candidate)));
     if (alternate && new URL(alternate.href).pathname !== location.pathname) location.assign(alternate.href);
   });
