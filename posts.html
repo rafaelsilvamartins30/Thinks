@@ -6,7 +6,7 @@ permalink: /posts/
 {% include locale.html %}
 {% include post-groups.html %}
 <section aria-labelledby="posts">
-  <h1 class="archive-title" id="posts">{{ ui.posts | escape }}<span class="accent">.</span></h1>
+  <h1 class="archive-title" id="posts"><span data-ui="posts">{{ ui.posts | escape }}</span><span class="accent">.</span></h1>
   <ul class="post-list">
     {% for group in post_groups %}
       {% assign first_post = group.items.first %}
@@ -20,7 +20,7 @@ permalink: /posts/
       {% endfor %}
       <li>
         <time datetime="{{ first_post.date | date: '%Y-%m-%d' }}">{{ first_post.date | date: '%d.%m.%Y' }}</time>
-        <a class="post-title" href="{{ post.url | relative_url }}" lang="{{ post.lang | default: site.lang | escape }}">{{ post.title | escape }}</a>
+        {% include preferred-post.html group=group post=post css="post-title" %}
         <span class="post-languages">
           {% for version in group.items %}
             {% assign code = version.lang | default: site.lang %}
@@ -29,7 +29,7 @@ permalink: /posts/
         </span>
       </li>
     {% else %}
-      <li>{{ ui.empty | escape }}</li>
+      <li data-ui="empty">{{ ui.empty | escape }}</li>
     {% endfor %}
   </ul>
 </section>

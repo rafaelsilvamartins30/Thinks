@@ -1,7 +1,7 @@
 {% include locale.html %}
 <section class="contact" id="contato" lang="{{ ui_lang | escape }}" aria-labelledby="contato-titulo">
-  <h2 id="contato-titulo">{{ ui.contact | escape }}</h2>
-  <p>{{ ui.contact_intro | escape }}</p>
+  <h2 id="contato-titulo"><span data-ui="contact">{{ ui.contact | escape }}</span></h2>
+  <p><span data-ui="contact_intro">{{ ui.contact_intro | escape }}</span></p>
   {% if site.data.contact.web3forms_key != empty %}
     <form action="https://api.web3forms.com/submit" method="post">
       <input type="hidden" name="access_key" value="{{ site.data.contact.web3forms_key | escape }}">
@@ -10,18 +10,18 @@
       {% if include.post %}
         <input type="hidden" name="post_url" value="{{ page.url | absolute_url | escape }}">
       {% endif %}
-      <label>{{ ui.about_post | escape }}
+      <label><span data-ui="about_post">{{ ui.about_post | escape }}</span>
         <input name="post" type="text" value="{% if include.post %}{{ page.title | escape }}{% endif %}">
       </label>
-      <label>{{ ui.email | escape }}
+      <label><span data-ui="email">{{ ui.email | escape }}</span>
         <input name="email" type="email" autocomplete="email" required>
       </label>
-      <label>{{ ui.message | escape }}
+      <label><span data-ui="message">{{ ui.message | escape }}</span>
         <textarea name="message" rows="5" required></textarea>
       </label>
-      <button class="post-button" type="submit">{{ ui.send | escape }}</button>
+      <button class="post-button" type="submit"><span data-ui="send">{{ ui.send | escape }}</span></button>
     </form>
   {% else %}
-    <a href="https://rafaelsilvamartins30.github.io/#contact-section">{{ ui.unavailable | escape }}</a>
+    <a href="https://rafaelsilvamartins30.github.io/#contact-section"><span data-ui="unavailable">{{ ui.unavailable | escape }}</span></a>
   {% endif %}
 </section>

@@ -38,7 +38,9 @@ Português brasileiro (`pt-BR`) é o padrão. Para escrever em outro idioma, adi
 
 Use uma chave curta e diferente para cada publicação. Na lista, as traduções aparecem na mesma linha, com um link por idioma. A data da primeira versão define a posição do texto, do mais recente ao mais antigo. Para um texto sem tradução, é só omitir `translation`.
 
-Os rótulos dos posts seguem o idioma do arquivo quando ele está em `_data/ui.yml`. A interface tem os dez idiomas do portfólio. Um post pode usar outro idioma mesmo assim. Se faltar o nome, aparece o código. Se faltarem rótulos, a interface usa português.
+O seletor no cabeçalho muda os rótulos e indica qual versão abrir na lista de posts e no menu. Se um texto ainda não tiver tradução naquele idioma, o link abre a versão disponível. Os links de idioma dentro de um post continuam abrindo a versão indicada, e cada página declara o idioma do próprio texto.
+
+As versões são escritas e publicadas manualmente. Adicione os arquivos traduzidos ao mesmo commit, ou envie cada um quando estiver pronto. A interface tem os dez idiomas do portfólio em `_data/ui.yml`. Um post também pode usar outro idioma. Se faltar o nome, aparece o código.
 
 ### Imagens e vídeos
 
@@ -67,7 +69,7 @@ bundle install
 bundle exec jekyll serve --baseurl ""
 ```
 
-Abra <http://localhost:4000>. O site usa Jekyll para transformar Markdown em HTML. O botão de tema é o único JavaScript.
+Abra <http://localhost:4000>. O site usa Jekyll para transformar Markdown em HTML. O JavaScript abre o menu móvel e guarda o idioma escolhido na interface.
 
 ## Configurar o GitHub Pages
 

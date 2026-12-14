@@ -10,7 +10,7 @@ layout: default
   {% if page.translation and page.translation != empty %}
     {% assign versions = site.posts | where: "translation", page.translation %}
     {% if versions.size > 1 %}
-      <nav class="translations" lang="{{ ui_lang | escape }}" aria-label="{{ ui.translations | escape }}">
+      <nav class="translations" lang="{{ ui_lang | escape }}" aria-label="{{ ui.translations | escape }}" data-ui-label="translations">
         {% for version in versions %}
           {% assign code = version.lang | default: site.lang %}
           <a lang="{{ code | escape }}" hreflang="{{ code | escape }}" href="{{ version.url | relative_url }}"{% if version.url == page.url %} aria-current="page"{% endif %}>{% include language-name.html code=code %}</a>
@@ -19,6 +19,6 @@ layout: default
     {% endif %}
   {% endif %}
   <div class="prose">{{ content }}</div>
-  <p class="post-contact" lang="{{ ui_lang | escape }}"><a href="#contato">{{ ui.from_post | escape }}</a></p>
+  <p class="post-contact" lang="{{ ui_lang | escape }}"><a href="#contato" data-ui="from_post">{{ ui.from_post | escape }}</a></p>
   {% include contact.html post=true %}
 </article>
