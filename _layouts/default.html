@@ -1,6 +1,6 @@
 {% include locale.html -%}
 <!doctype html>
-<html lang="{{ page_lang | escape }}">
+<html lang="{{ page_lang | escape }}" data-default-language="{{ site.lang | escape }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,12 +27,16 @@
     <div class="top-actions">
       <label id="language-control" hidden>
         <span class="visually-hidden" data-ui="language">{{ ui.language | escape }}</span>
-        <select id="language">
+        <select id="language" aria-describedby="translation-notice">
           {% for language in site.data.languages %}
             <option value="{{ language[0] | escape }}" lang="{{ language[0] | escape }}"{% if language[0] == ui_lang %} selected{% endif %}>{{ language[1] | escape }}</option>
           {% endfor %}
         </select>
       </label>
+      <details class="language-notice">
+        <summary aria-label="{{ ui.about_translation | escape }}" data-ui-label="about_translation"><span aria-hidden="true">i</span></summary>
+        <p id="translation-notice" data-ui="translation_notice">{{ ui.translation_notice | escape }}</p>
+      </details>
       <button id="menu" type="button" aria-label="{{ ui.menu | escape }}" data-ui-label="menu" aria-controls="sidebar" aria-expanded="false" hidden><span aria-hidden="true">☰</span></button>
     </div>
   </header>

@@ -29,6 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const selector = document.querySelector('#language');
   const copy = JSON.parse(document.querySelector('#interface-copy').textContent);
   const storageKey = 'thinks-language';
+  const defaultLanguage = document.documentElement.dataset.defaultLanguage;
+
+  function availableLanguage(language, hasVersion) {
+    return [language, ...(language === defaultLanguage ? [] : ['en']), defaultLanguage].find(hasVersion);
+  }
   const preferredLinks = [...document.querySelectorAll('[data-post-versions]')].map((link) => ({
     link,
     versions: JSON.parse(link.dataset.postVersions),
@@ -44,11 +49,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     preferredLinks.forEach(({ link, versions, original }) => {
-      const version = versions[language];
+      const code = availableLanguage(language, (candidate) => Object.hasOwn(versions, candidate));
+      const version = versions[code];
       const destination = version || original;
       link.href = destination.href;
       link.textContent = destination.title;
-      link.lang = version ? language : original.lang;
+      link.lang = version ? code : original.lang;
       if (new URL(link.href).pathname === location.pathname) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
@@ -72,7 +78,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     applyLanguage(language);
 
-    const alternate = [...document.querySelectorAll('.translations a')].find((link) => link.hreflang === language);
+    const alternates = new Map([...document.querySelectorAll('.translations a')].map((link) => [link.hreflang, link]));
+    const alternate = alternates.get(availableLanguage(language, (candidate) => alternates.has(candidate)));
     if (alternate && new URL(alternate.href).pathname !== location.pathname) location.assign(alternate.href);
+  });
+
+  document.querySelectorAll('.contact form').forEach((form) => {
+    const button = form.querySelector('button[type="submit"]');
+    const status = form.querySelector('[data-contact-status]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      status.textContent = '';
+      let statusKey = 'contact_error';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form)
+        });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          form.reset();
+          statusKey = 'contact_sent';
+        }
+      } catch {
+        // Mantém o texto preenchido para o usuário tentar de novo.
+      } finally {
+        status.dataset.ui = statusKey;
+        status.lang = selector.value;
+        status.textContent = copy[selector.value][statusKey];
+        button.disabled = false;
+      }
+    });
   });
 });

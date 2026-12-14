@@ -21,12 +21,6 @@ permalink: /posts/
       <li>
         <time datetime="{{ first_post.date | date: '%Y-%m-%d' }}">{{ first_post.date | date: '%d.%m.%Y' }}</time>
         {% include preferred-post.html group=group post=post css="post-title" %}
-        <span class="post-languages">
-          {% for version in group.items %}
-            {% assign code = version.lang | default: site.lang %}
-            <a lang="{{ code | escape }}" hreflang="{{ code | escape }}" href="{{ version.url | relative_url }}">{% include language-name.html code=code %}</a>
-          {% endfor %}
-        </span>
       </li>
     {% else %}
       <li data-ui="empty">{{ ui.empty | escape }}</li>

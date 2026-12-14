@@ -46,9 +46,9 @@ Português brasileiro (`pt-BR`) é o padrão. Para escrever em outro idioma, adi
 | `2026-12-14-meu-texto.md` | `translation: meu-texto` |
 | `2026-12-20-my-post-en.md` | `lang: en` e `translation: meu-texto` |
 
-Use uma chave curta e diferente para cada publicação. Na lista, as traduções aparecem na mesma linha, com um link por idioma. A data da primeira versão define a posição do texto, do mais recente ao mais antigo. Para um texto sem tradução, é só omitir `translation`.
+Use uma chave curta e diferente para cada publicação. Na lista, cada publicação tem um único link. Os links de idioma aparecem dentro do post. A data da primeira versão define a posição do texto, do mais recente ao mais antigo. Para um texto sem tradução, é só omitir `translation`.
 
-O seletor no cabeçalho muda os rótulos e indica qual versão abrir na lista de posts e no menu. Se um texto ainda não tiver tradução naquele idioma, o link abre a versão disponível. Os links de idioma dentro de um post continuam abrindo a versão indicada, e cada página declara o idioma do próprio texto.
+O seletor no cabeçalho muda os rótulos e indica qual versão abrir na lista de posts e no menu. Se a versão escolhida não existir, o link abre em inglês quando disponível, depois em português e por fim na primeira versão disponível. Escolher português abre a versão em português quando ela existir. Os links de idioma dentro de um post continuam abrindo a versão indicada, e cada página declara o idioma do próprio texto.
 
 As versões são escritas e publicadas manualmente. Adicione os arquivos traduzidos ao mesmo commit, ou envie cada um quando estiver pronto. A interface tem os dez idiomas do portfólio em `_data/ui.yml`. Um post também pode usar outro idioma. Se faltar o nome, aparece o código.
 
@@ -68,7 +68,7 @@ Para um vídeo seu, envie ao YouTube como público ou não listado, com a incorp
 
 ## Ativar o contato
 
-Crie um formulário no [Web3Forms](https://web3forms.com/) para o e-mail que vai receber as mensagens. Copie a chave pública de envio para `web3forms_key` em `_data/contact.yml` e publique na `main`. Enquanto o campo estiver vazio, a seção de contato direciona ao formulário do portfólio. Ao abrir o formulário por um post, o título vem preenchido e o link acompanha a mensagem.
+Crie um formulário no [Web3Forms](https://web3forms.com/) para o e-mail que vai receber as mensagens. Copie a chave pública de envio para `web3forms_key` em `_data/contact.yml` e publique na `main`. O Thinks usa o mesmo destinatário do portfólio, mas recebe mensagens pelo próprio formulário. O site mostra a confirmação ali mesmo. Ao abrir o formulário por um post, o título vem preenchido e o link acompanha a mensagem.
 
 ## Ver no computador
 
