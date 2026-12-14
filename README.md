@@ -7,7 +7,7 @@ O Thinks é meu caderno aberto. Nasceu de uma conversa com uma amiga sobre quem 
 | O que você quer fazer | Onde fica |
 | --- | --- |
 | Editar a apresentação | `index.md` |
-| Publicar um texto ou uma tradução | `_posts/` |
+| Publicar um texto ou uma tradução | `_posts/<titulo-curto>/` |
 | Guardar imagens de posts | `assets/posts/` (crie a pasta quando precisar) |
 | Dar nome a um idioma | `_data/languages.yml` |
 | Editar os rótulos e as mensagens da interface | `_data/ui.yml` |
@@ -15,7 +15,17 @@ O Thinks é meu caderno aberto. Nasceu de uma conversa com uma amiga sobre quem 
 
 ## Publicar um texto
 
-Crie um arquivo em `_posts/` com o nome `AAAA-MM-DD-titulo-do-post.md`. Use a data da publicação e um título curto no nome do arquivo, sem espaços nem acentos. Dentro dele, escreva assim:
+Crie uma pasta em `_posts/` para a publicação. Use um título curto, sem espaços nem acentos. Guarde o original e as traduções dentro dessa pasta, assim:
+
+```text
+_posts/
+└── meu-texto/
+    ├── 2026-12-14-meu-texto.md
+    ├── 2026-12-14-meu-texto-en.md
+    └── 2026-12-14-meu-texto-es.md
+```
+
+Cada arquivo começa com a data da sua versão no padrão `AAAA-MM-DD`. Um texto só em português precisa de apenas um arquivo:
 
 ```markdown
 ---
@@ -25,7 +35,7 @@ title: O que eu ando pensando
 Começo do texto. Aqui vale **Markdown** normalmente.
 ```
 
-Faça commit e push na `main`. O Jekyll cria a página e atualiza a lista de posts e o menu lateral. Você também pode publicar pelo navegador em [`_posts/` no GitHub](https://github.com/rafaelsilvamartins30/Thinks/tree/main/_posts), usando **Add file → Create new file** e fazendo commit na `main`.
+Faça commit e push na `main`. O Jekyll cria a página e atualiza a lista de posts e o menu lateral. Você também pode publicar pelo navegador em [`_posts/` no GitHub](https://github.com/rafaelsilvamartins30/Thinks/tree/main/_posts), usando **Add file → Create new file**. Digite `meu-texto/2026-12-14-meu-texto.md` no campo do nome para criar a pasta junto com o arquivo e faça commit na `main`.
 
 ### Idiomas e traduções
 
