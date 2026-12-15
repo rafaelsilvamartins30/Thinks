@@ -65,22 +65,10 @@ main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .portfolio { display: inline-block; margin: .5rem .5rem 0; color: var(--muted); font: .75rem var(--mono); }
 main { min-width: 0; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: clamp(1.5rem, 4.2vw, 4rem); overflow-wrap: anywhere; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 19rem); align-items: end; gap: 1.5rem; padding-bottom: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+.hero { padding-bottom: clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
 .kicker, time { font: .76rem/1.45 var(--mono); color: var(--muted); }
 .kicker { margin: 0 0 1.25rem; }
 h1 { margin: 0; font: 700 clamp(2.75rem, 6vw, 6.5rem)/.96 var(--display); letter-spacing: -.075em; }
-.note {
-  position: relative;
-  margin: 1rem .6rem .4rem;
-  padding: clamp(1.3rem, 3vw, 2.1rem);
-  transform: rotate(-3deg);
-  border: 1px solid #604348;
-  background: repeating-linear-gradient(#282021 0 27px, #493236 27px 28px);
-  box-shadow: 4px 7px #17171420;
-  color: var(--ink);
-  font: 600 clamp(1.25rem, 2vw, 1.7rem)/1.16 var(--display);
-}
-.note::before { content: ''; position: absolute; height: 1.1rem; width: 4.6rem; top: -.55rem; left: calc(50% - 2.3rem); background: var(--accent); transform: rotate(6deg); }
 .intro, .prose { max-width: 66ch; min-width: 0; font-size: clamp(1rem, 1.5vw, 1.13rem); line-height: 1.8; }
 .intro { margin-top: 1.5rem; }
 .post-button { display: inline-block; padding: .55rem .9rem; border: 1px solid var(--accent); color: var(--accent); background: transparent; font: .85rem/1.4 var(--mono); text-decoration: none; }
@@ -112,11 +100,6 @@ h1 { margin: 0; font: 700 clamp(2.75rem, 6vw, 6.5rem)/.96 var(--display); letter
 }
 .contact button { justify-self: start; cursor: pointer; }
 .footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font: .78rem var(--mono); }
-
-@media (max-width: 66rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
-  .note { width: min(100% - 1.2rem, 19rem); }
-}
 
 @media (max-width: 42rem) {
   .top, .footer { padding-block: .65rem; }
